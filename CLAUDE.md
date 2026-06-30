@@ -20,6 +20,12 @@ labor multiplier to ship quality public code and merged PRs to real projects.
 - 🔄 **Open OSS PR**: https://github.com/ranaroussi/yfinance/pull/2881
   (fixes yfinance #2745 — `get_history_metadata` losing/raising on a failed
   `tradingPeriods` fetch). Watch for review; help respond and get it merged.
+- 🚧 **Ready to submit PR**: branch `fix/sec-filings-calendar-null-guard` in
+  `8910work-cell/yfinance` — guards `_fetch_sec_filings` and `_fetch_calendar`
+  against null/empty Yahoo result (same pattern as PRs #2869/#2877). Session
+  API access prevented auto-submit to ranaroussi/yfinance; owner must open PR
+  via GitHub web UI: compare `8910work-cell:fix/sec-filings-calendar-null-guard`
+  → `ranaroussi/yfinance:dev`.
 
 ## How to continue (playbook)
 1. **Respond to PR #2881 review** when maintainers comment (highest priority —
