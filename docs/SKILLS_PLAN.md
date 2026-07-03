@@ -164,8 +164,14 @@
 - [x] 実装: `handoff`
 - [x] `tests/test_skills.py` 追加、`pytest -q` green(9 passed。pyyaml 無し環境のフォールバックも検証済み)
 - [x] コミット(author 規約遵守)& `git push -u origin claude/coding-skills-research-nfonx3`
+- [x] 第 2 イテレーション: 6 スキルを catan-ai へ展開(テストコマンド・生成物ルールを
+      Node 用に調整、`test_skills.mjs` + CI ステップ追加、`.gitignore` で
+      `.claude/skills/` のみ追跡に変更、回帰 12 passed 確認、push 済み)
 - [ ] (将来)skill-creator で評価・description チューニング
-- [ ] (将来)汎用スキル 4 種を catan-ai にもコピー / `~/.claude/skills` 昇格を検討
+- [ ] (将来)`~/.claude/skills` への昇格を検討(クラウドセッションはコンテナが
+      使い捨てのため、当面は各リポジトリへのコミットが正)
+- **注**: yfinance リポジトリは upstream への PR 用フォークなので、diff を汚さないよう
+  スキルは置かない。
 
 ## 6. 引き継ぎ時の注意(モデル交代しても守ること)
 

@@ -37,6 +37,9 @@ labor multiplier to ship quality public code and merged PRs to real projects.
 - yfinance: PRs target the **`dev`** branch; tests use **`unittest`**.
 - Quality/honesty bar: small surgical diffs, network-free regression tests,
   red→green verification, and no overstated claims.
+- Reusable workflows live in `.claude/skills/` (tdd-cycle, debugging,
+  summarize-changes, commit, oss-contribution, handoff) — prefer them over
+  ad-hoc instructions. Design/rationale: `docs/SKILLS_PLAN.md`.
 
 ## Tests
 ```bash
