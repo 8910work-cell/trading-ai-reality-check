@@ -14,7 +14,8 @@ try:
 except ImportError:  # pragma: no cover - optional dependency
     yaml = None
 
-SKILLS_DIR = Path(__file__).resolve().parent.parent / ".claude" / "skills"
+_REPO = Path(__file__).resolve().parent.parent
+SKILL_DIRS = [_REPO / ".claude" / "skills", _REPO / "personal-skills"]
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 # First-/second-person openings break skill discovery per the authoring docs.
 BAD_DESCRIPTION_START = re.compile(r"^(i|you|we)\b", re.IGNORECASE)
@@ -30,7 +31,7 @@ EXPECTED_SKILLS = {
 
 
 def _skill_files():
-    return sorted(SKILLS_DIR.glob("*/SKILL.md"))
+    return sorted(f for d in SKILL_DIRS for f in d.glob("*/SKILL.md"))
 
 
 def _split(text):
@@ -55,8 +56,11 @@ def _frontmatter_dict(fm_lines):
 
 
 def test_expected_skills_present():
-    found = {p.parent.name for p in _skill_files()}
-    assert EXPECTED_SKILLS <= found, f"missing skills: {EXPECTED_SKILLS - found}"
+    for base in SKILL_DIRS:
+        found = {p.parent.name for p in base.glob("*/SKILL.md")}
+        assert EXPECTED_SKILLS <= found, (
+            f"{base.name}: missing skills: {EXPECTED_SKILLS - found}"
+        )
 
 
 def test_skill_names_are_legal():
