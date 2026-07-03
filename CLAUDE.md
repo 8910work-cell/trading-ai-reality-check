@@ -22,6 +22,8 @@ labor multiplier to ship quality public code and merged PRs to real projects.
   `tradingPeriods` fetch). Watch for review; help respond and get it merged.
 
 ## How to continue (playbook)
+Full income strategy — EV comparison, 12-week execution plan, KPIs — lives in
+`docs/INCOME_STRATEGY.md` (updated 2026-07-03). Short version:
 1. **Respond to PR #2881 review** when maintainers comment (highest priority —
    a merge is the strongest signal).
 2. **Find a 2nd contribution**: prefer **fresh, uncontested** `good first issue`s
